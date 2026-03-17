@@ -1960,9 +1960,36 @@
         if ( isDarkMode ) document.body.classList.add('dark-theme');
     }
 
+     const JARVIS_API_URL = 'http://localhost:3000/sync/calendar';
+
     function saveToLocalStorage () {
+        // 1. Оставляем базовую логику нетронутой (Offline-first работает как швейцарские часы)
         localStorage.setItem('myCalendarData' , JSON.stringify(calendarData));
         localStorage.setItem('myCalendarRegularEvents' , JSON.stringify(regularEvents));
+
+        // 2. Собираем "слепок" (snapshot) текущего состояния для ИИ
+        const snapshot = {
+            timestamp: new Date().toISOString(),
+            calendarData: calendarData,
+            regularEvents: regularEvents
+        };
+
+        // 3. Параллельная цепь (Fire-and-Forget)
+        try {
+            fetch(JARVIS_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(snapshot),
+            }).catch(err => {
+                // Если сервер Джарвиса выключен (или ты не дома) — просто глушим ошибку.
+                // Пользователь (ты) не должен видеть никаких зависаний UI.
+                console.warn('Джарвис пока недоступен для синхронизации. Сохранено только локально.', err);
+            });
+        } catch (error) {
+            console.error('Ошибка подготовки данных для Джарвиса', error);
+        }
     }
 
     function toggleTimeDisplay () {
