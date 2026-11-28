@@ -12,48 +12,50 @@
     <meta content="default" name="apple-mobile-web-app-status-bar-style">
     <style>
         :root {
-            --bg-color: #f4f4f9;
+            --bg-color: #f1f5f9;
             --cell-bg: #ffffff;
-            --border-color: #ddd;
-            --text-color: #333;
-            --primary-color: #2ECC71;
-            --primary-hover: #27AE60;
-            --cell-hover-bg: #f9f9f9;
-            --cell-empty-bg: #fafafa;
-            --weekdays-bg: #eee;
-            --today-bg: #f4fdf4;
-            --prog-active-bg: #e6e6e6;
-            --prog-inactive-bg: #d8d8d8;
-            --empty-color: #a0a0a0;
-            --scroll-thumb: #ccc;
+            --border-color: #e2e8f0;
+            --text-color: #0f172a;
+            --primary-color: #2ecc71;
+            --primary-hover: #22b560;
+            --cell-hover-bg: #f8fafc;
+            --cell-empty-bg: #f8fafc;
+            --weekdays-bg: #f8fafc;
+            --today-bg: rgba(46, 204, 113, 0.08);
+            --prog-active-bg: #e2e8f0;
+            --prog-inactive-bg: #cbd5e1;
+            --empty-color: #64748b;
+            --scroll-thumb: #cbd5e1;
             --modal-bg: #ffffff;
-            --input-bg: #ffffff;
-            --input-border: #ccc;
+            --input-bg: #f8fafc;
+            --input-border: #cbd5e1;
             --menu-bg: #ffffff;
-            --menu-hover: #f5f5f5;
-            --transition-speed: 0.3s;
+            --menu-hover: #f1f5f9;
+            --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+            --transition-speed: 0.25s;
         }
 
         .dark-theme {
-            --bg-color: #1e1e1e;
-            --cell-bg: #2b2b2b;
-            --border-color: #404040;
-            --text-color: #f0f0f0;
-            --primary-color: #2ECC71;
-            --primary-hover: #27AE60;
-            --cell-hover-bg: #333333;
-            --cell-empty-bg: #242424;
-            --weekdays-bg: #242424;
-            --today-bg: #2a3b2a;
-            --prog-active-bg: #444444;
-            --prog-inactive-bg: #666666;
-            --empty-color: #888888;
-            --scroll-thumb: #666;
-            --modal-bg: #2b2b2b;
-            --input-bg: #383838;
-            --input-border: #555555;
-            --menu-bg: #333333;
-            --menu-hover: #444444;
+            --bg-color: #111418;
+            --cell-bg: #1a1f26;
+            --border-color: #2b323c;
+            --text-color: #f1f5f9;
+            --primary-color: #2ecc71;
+            --primary-hover: #27ae60;
+            --cell-hover-bg: #222831;
+            --cell-empty-bg: #15191f;
+            --weekdays-bg: #1f252e;
+            --today-bg: rgba(46, 204, 113, 0.14);
+            --prog-active-bg: #333c48;
+            --prog-inactive-bg: #475569;
+            --empty-color: #94a3b8;
+            --scroll-thumb: #475569;
+            --modal-bg: #1e242c;
+            --input-bg: #28303b;
+            --input-border: #3d4755;
+            --menu-bg: #252c36;
+            --menu-hover: #313a47;
+            --card-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
         }
 
         * {
@@ -110,15 +112,16 @@
         }
 
         .header-row button {
-            padding: 8px 15px;
+            padding: 8px 14px;
             cursor: pointer;
-            background-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
             color: #fff;
             border: none;
-            border-radius: 4px;
+            border-radius: 10px;
             font-size: 0.9em;
-            font-weight: bold;
-            transition: background-color 0.2s, transform 0.1s;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(46, 204, 113, 0.25);
+            transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
         }
 
         .header-row button:active {
@@ -211,8 +214,8 @@
             width: 100%;
             max-width: 1400px;
             background: var(--cell-bg);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border-radius: 14px;
             overflow: hidden;
             flex: 1;
             display: flex;
@@ -227,7 +230,11 @@
             grid-template-columns: repeat(7, 1fr);
             background-color: var(--weekdays-bg);
             text-align: center;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 0.8em;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--empty-color);
             border-bottom: 1px solid var(--border-color);
             flex-shrink: 0;
         }
@@ -296,16 +303,17 @@
         .day-header {
             display: flex;
             align-items: center;
-            gap: 6px;
-            margin-bottom: 2px;
+            gap: 4px;
+            margin-bottom: 3px;
             padding: 2px 2px 0 2px;
+            min-width: 0;
         }
 
         .day-number {
-            font-weight: bold;
-            font-size: 1em;
-            width: 24px;
-            height: 24px;
+            font-weight: 700;
+            font-size: 0.92em;
+            width: 22px;
+            height: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -316,35 +324,47 @@
         .day-cell.today .day-number {
             background-color: var(--primary-color);
             color: #fff;
+            box-shadow: 0 2px 6px rgba(46, 204, 113, 0.35);
         }
 
         .day-progress-bar {
-            flex-grow: 1;
+            flex: 1 1 0;
+            min-width: 0;
             display: flex;
-            align-items: stretch;
+            align-items: center;
+            justify-content: flex-end;
             gap: 3px;
-            height: 8px;
+            height: 7px;
             cursor: pointer;
+            overflow: hidden;
         }
 
         .progress-period {
             position: relative;
             overflow: visible;
+            height: 100%;
             transition: flex-grow 0.4s;
         }
 
         .progress-period.active {
             flex-grow: 1;
+            min-width: 6px;
             border-radius: 4px;
             background-color: var(--prog-active-bg);
             overflow: hidden;
         }
 
         .progress-period.inactive {
-            aspect-ratio: 1 / 1;
-            height: 100%;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background-color: var(--prog-inactive-bg);
+            flex-shrink: 1;
+        }
+
+        .big-progress .progress-period.inactive {
+            width: 28px;
+            height: 28px;
             flex-shrink: 0;
         }
 
@@ -1341,12 +1361,23 @@
 
             .day-header {
                 padding: 0;
+                gap: 2px;
             }
 
             .day-number {
                 font-size: 0.72em;
                 width: 15px;
                 height: 15px;
+            }
+
+            .day-progress-bar {
+                height: 5px;
+                gap: 2px;
+            }
+
+            .progress-period.inactive {
+                width: 5px;
+                height: 5px;
             }
 
             .day-notes-preview {

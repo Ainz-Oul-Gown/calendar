@@ -9,4 +9,6 @@ test('calendar has PWA manifest, responsive media query, and 16px mobile inputs'
   assert.match(html, /rel="manifest"/);
   assert.match(html, /@media \(max-width:\s*768px\)/);
   assert.match(html, /font-size:\s*16px\s*!important/);
+  assert.match(html, /\.day-progress-bar\s*\{[\s\S]*min-width:\s*0/);
+  assert.match(html, /@media \(max-width:\s*768px\)[\s\S]*\.progress-period\.inactive\s*\{[\s\S]*width:\s*5px/);
 });
