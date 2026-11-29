@@ -6,8 +6,9 @@
 ## Структура файлов
 ```
 calendar/
-├── index.html             # Полное PWA-приложение (HTML + CSS + JS, выровненные числа дней, компактные индикаторы Утро/День/Вечер и 16px инпуты)
+├── index.html             # Полное PWA-приложение (HTML + CSS + JS, выровненные числа дней, компактные индикаторы Утро/День/Вечер, 16px инпуты и регистрация SW)
+├── sw.js                  # Network-first Service Worker (no-store для HTML + skipWaiting/clients.claim для автообновления PWA)
 ├── package.json           # Скрипт проверки node --test
-├── tests/mobile.test.mjs  # Проверка PWA-манифеста, 3-индикаторной полосы дня и мобильной вёрстки
+├── tests/mobile.test.mjs  # Проверка PWA-манифеста, SW, 3-индикаторной полосы дня и мобильной вёрстки
 └── .ai/project_structure.md
 ```
